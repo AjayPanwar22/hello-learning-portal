@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Coding & Web Fundamentals Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            <span>LearnCode Portal</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#c-section">C Language</a></li>
+                <li><a href="#cpp-section">C++ Programming</a></li>
+                <li><a href="#web-section">Web Design</a></li>
+                <li><a href="#playground">Live Tester</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Master Fundamentals of Computer Science</h1>
+        <p>Interactive guides, syntax references, and practical examples for C, C++, and Web Development.</p>
+        <a href="#playground" class="btn">Try Code Sandbox</a>
+    </section>
+
+    <main class="container">
+        <!-- C Language Section -->
+        <section id="c-section" class="card">
+            <h2><i class="fa-solid fa-c"></i> C Language Basics</h2>
+            <p>Core syntax and structure for introductory programming.</p>
+            <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}</code></pre>
+        </section>
+
+        <!-- C++ Section -->
+        <section id="cpp-section" class="card">
+            <h2><i class="fa-brands fa-cpp"></i> C++ Programming</h2>
+            <p>Object-Oriented Programming principles and C++ input/output handling.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Welcome to C++ Programming!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+        </section>
+
+        <!-- Web Development Section -->
+        <section id="web-section" class="card">
+            <h2><i class="fa-brands fa-html5"></i> Web Design (HTML5 & CSS3)</h2>
+            <p>Building responsive and modern web interfaces from scratch.</p>
+            <pre><code>&lt;div class="container"&gt;
+  &lt;h1&gt;Responsive Heading&lt;/h1&gt;
+  &lt;p&gt;Clean semantic markup.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- Interactive Playground -->
+        <section id="playground" class="card playground-card">
+            <h2><i class="fa-solid fa-terminal"></i> Live HTML/CSS Tester</h2>
+            <p>Type your HTML/CSS code below to test live layout rendering:</p>
+            <textarea id="code-input" placeholder="Type HTML code here... e.g., <h1>Hello Ajay!</h1>"></textarea>
+            <button onclick="runCode()" class="btn">Render Output</button>
+            <div class="output-box">
+                <h3>Live Preview Output:</h3>
+                <iframe id="output-frame"></iframe>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions (FAQs) -->
+        <section id="faqs" class="card faq-section">
+            <h2><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</h2>
+            <p>Quick answers to common questions for beginner programmers:</p>
+            
+            <div class="faq-accordion">
+                <details class="faq-item">
+                    <summary class="faq-question">What is the main difference between C and C++?</summary>
+                    <div class="faq-answer">
+                        <p>C is a procedural programming language focused on functions and steps. C++ is an extension of C that introduces Object-Oriented Programming (OOP) concepts such as classes, objects, inheritance, and polymorphism.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Why should beginner students learn web development?</summary>
+                    <div class="faq-answer">
+                        <p>Web development teaches core frontend building blocks (HTML5 structure, CSS3 styling, and JavaScript logic). It gives immediate visual feedback, making it easier to understand software design principles.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">How does the Live HTML Tester work?</summary>
+                    <div class="faq-answer">
+                        <p>The code editor reads your text input using JavaScript DOM manipulation and writes it inside an isolated <code>&lt;iframe&gt;</code> element in real time so you can preview layout rendering safely.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LearnCode Portal | Designed for Student Learning & Practical Lab Demonstrations</p>
+    </footer>
+
+    <script>
+        function runCode() {
+            const input = document.getElementById('code-input').value;
+            const iframe = document.getElementById('output-frame');
+            iframe.contentWindow.document.open();
+            iframe.contentWindow.document.write(input);
+            iframe.contentWindow.document.close();
+        }
+    </script>
+</body>
+</html>
